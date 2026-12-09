@@ -1,509 +1,546 @@
-<!DOCTYPE html>
-<html lang="es" class="scroll-smooth">
+<!doctype html>
+<html lang="es-AR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Destressa - Marketing y Coaching Anti-Estrés</title>
-    
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    
-    <!-- Google Fonts: Inter -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    
-    <style>
-        /* Aplicamos la tipografía Inter como fuente principal */
-        body {
-            font-family: 'Inter', sans-serif;
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Premedic con Patricio | Medicina Privada</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: ['selector', '[data-theme="dark"]'],
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Geist', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            premedic: {
+              DEFAULT: '#169a8e',
+              dark: '#0f6e65',
+              light: '#e6f5f3',
+            }
+          }
         }
-        
-        /* Efecto degradado oscuro para el héroe */
-        .hero-gradient {
-            background: linear-gradient(180deg, #0f172a 0%, #020617 100%);
-        }
-        
-        /* Ajuste sutil para inputs en modo oscuro */
-        input:-webkit-autofill,
-        input:-webkit-autofill:hover, 
-        input:-webkit-autofill:focus, 
-        textarea:-webkit-autofill,
-        textarea:-webkit-autofill:hover,
-        textarea:-webkit-autofill:focus,
-        select:-webkit-autofill,
-        select:-webkit-autofill:hover,
-        select:-webkit-autofill:focus {
-            -webkit-text-fill-color: #e2e8f0;
-            -webkit-box-shadow: 0 0 0px 1000px #1e293b inset;
-            transition: background-color 5000s ease-in-out 0s;
-        }
-    </style>
+      }
+    }
+  </script>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f5f5f7;
+      --fg: #1d1d1f;
+      --mut: #6e6e73;
+      --card: #ffffff;
+      --card-alt: #e9e9eb;
+      --line: #d6d6d9;
+    }
+
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #000000;
+      --fg: #f5f5f7;
+      --mut: #a1a1a6;
+      --card: #1c1c1e;
+      --card-alt: #2c2c2e;
+      --line: #3a3a3c;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 84px;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--fg);
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .surface-card {
+      background-color: var(--card);
+      border: 1px solid var(--line);
+      transition: background-color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .surface-alt {
+      background-color: var(--card-alt);
+    }
+
+    .text-muted {
+      color: var(--mut);
+    }
+
+    .border-divider {
+      border-color: var(--line);
+    }
+
+    /* Hide scrollbar for Chrome, Safari and Opera */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    /* Hide scrollbar for IE, Edge and Firefox */
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
 </head>
-<body class="bg-slate-950 text-slate-300 antialiased selection:bg-teal-500 selection:text-white">
+<body id="top" class="antialiased selection:bg-[#169a8e] selection:text-white">
 
-    <!-- 
-      HEADER / NAVEGACIÓN
-      Diseño: Oscuro, con transparencia y borde sutil inferior.
-    -->
-    <header class="sticky top-0 z-50 w-full bg-slate-950/90 shadow-lg backdrop-blur-md border-b border-slate-800">
-        <div class="container mx-auto max-w-6xl px-4">
-            <nav class="flex h-20 items-center justify-between">
-                <!-- LOGO -->
-                <a href="#inicio" class="text-3xl font-bold text-teal-400 transition-colors hover:text-teal-300">
-                    Destressa
-                </a>
-                
-                <!-- Navegación de Escritorio -->
-                <div class="hidden space-x-6 md:flex">
-                    <a href="#para-ti" class="text-slate-300 transition-colors hover:text-teal-400 font-medium">Para Ti</a>
-                    <a href="#para-empresas" class="text-slate-300 transition-colors hover:text-teal-400 font-medium">Para Empresas</a>
-                    <a href="#marketing" class="text-slate-300 transition-colors hover:text-teal-400 font-medium">Marketing</a>
-                    <a href="#nosotros" class="text-slate-300 transition-colors hover:text-teal-400 font-medium">Nosotros</a>
-                    <a href="#mision" class="text-slate-300 transition-colors hover:text-teal-400 font-medium">Misión</a>
-                </div>
-                
-                <!-- CTA Principal -->
-                <a href="#contacto" class="hidden rounded-full bg-teal-600 px-5 py-2.5 text-sm font-semibold text-white shadow-md shadow-teal-900/20 transition-all hover:bg-teal-500 hover:shadow-teal-500/20 md:inline-block">
-                    Agenda una Sesión
-                </a>
+  <main class="max-w-[560px] md:max-w-5xl mx-auto px-4 md:px-8 pb-24">
+    
+    <!-- Barra de navegación flotante -->
+    <nav class="sticky top-3 z-40 flex items-center justify-between gap-1.5 bg-[#333336]/95 backdrop-blur-md rounded-full p-1.5 mt-3 -mb-7 shadow-lg border border-white/10 max-w-2xl mx-auto">
+      <div id="nav-links" class="flex items-center justify-around md:justify-center overflow-x-auto flex-1 no-scrollbar gap-1 md:gap-2 text-sm font-medium">
+        <a href="#plan" class="nav-item px-4 py-2.5 rounded-full text-[#b4b4b8] hover:text-white whitespace-nowrap transition-colors">Plan</a>
+        <a href="#promos" class="nav-item px-4 py-2.5 rounded-full text-[#b4b4b8] hover:text-white whitespace-nowrap transition-colors">Promos</a>
+        <a href="#tramite" class="nav-item px-4 py-2.5 rounded-full text-[#b4b4b8] hover:text-white whitespace-nowrap transition-colors">Trámite</a>
+        <a href="#empresas" class="nav-item px-4 py-2.5 rounded-full text-[#b4b4b8] hover:text-white whitespace-nowrap transition-colors">Empresas</a>
+        <a href="#contacto" class="nav-item px-4 py-2.5 rounded-full text-[#b4b4b8] hover:text-white whitespace-nowrap transition-colors">Contacto</a>
+      </div>
+      <button id="tema" type="button" aria-label="Cambiar entre modo claro y oscuro" class="flex-none w-10 h-10 rounded-full bg-[#48484a] hover:bg-[#5c5c5e] text-white flex items-center justify-center text-lg transition-colors cursor-pointer">
+        ◐
+      </button>
+    </nav>
 
-                <!-- Botón de Menú Móvil -->
-                <div class="md:hidden">
-                    <button class="text-slate-300 focus:outline-none hover:text-white">
-                        <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
-                    </button>
-                </div>
-            </nav>
+    <!-- Hero Section -->
+    <header class="relative rounded-[32px] overflow-hidden bg-[#0c4a44] text-white p-3.5 md:p-10 shadow-xl">
+      <!-- Fotografía nítida y luminosa de familia feliz con tonos verdes institucionales de Premedic -->
+      <img
+        src="https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&w=1400&q=85"
+        onerror="this.style.display='none'"
+        alt="Familia feliz disfrutando en su hogar"
+        class="absolute inset-0 w-full h-full object-cover object-center pointer-events-none"
+      >
+      <div class="absolute inset-0 bg-gradient-to-b md:bg-gradient-to-r from-[#093e39]/85 via-[#0f6e65]/65 to-[#169a8e]/35 pointer-events-none"></div>
+
+      <div class="relative z-10 pt-14 md:pt-12 px-3 md:px-2 grid grid-cols-1 md:grid-cols-12 md:items-end md:gap-8">
+        <!-- Columna izquierda: Textos principales -->
+        <div class="md:col-span-7">
+          <!-- Píldora superior -->
+          <span class="inline-block border border-white/30 bg-[#07332f]/75 backdrop-blur-md rounded-full px-4 py-1.5 text-[13px] font-medium text-white mb-5">
+            Premedic · Asesor comercial en salud
+          </span>
+
+          <!-- Título principal -->
+          <h1 class="text-[2.45rem] sm:text-[2.85rem] md:text-[3.4rem] font-medium leading-[1.08] tracking-tight mb-4">
+            Tu prepaga<br>
+            con tu recibo<br>
+            de sueldo
+          </h1>
+
+          <!-- Subtítulo -->
+          <p class="text-white/95 text-[16px] md:text-[17px] leading-[1.5] mb-5 max-w-lg">
+            Si tenés recibo de sueldo, tenés Premedic sin pagar cuota: sólo derivás tu aporte de obra social. Y en diciembre hay promos especiales.
+          </p>
+
+          <!-- Cobertura geográfica -->
+          <p class="text-white/85 text-[14px] tracking-wide mb-6 md:mb-0">
+            AMBA · Córdoba · Tucumán · Misiones
+          </p>
         </div>
+
+        <!-- Columna derecha: Tarjeta "Próximo paso" -->
+        <div class="md:col-span-5 bg-[#e5e5ea] text-[#1d1d1f] rounded-[24px] p-5 md:p-6 shadow-md">
+          <div class="flex items-center gap-2 text-[#6e6e73] text-sm font-medium mb-2.5">
+            <svg class="w-4 h-4 text-[#1d1d1f]" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M3 10v4h4l5 5V5L7 10H3zm13.5 2c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/>
+            </svg>
+            <span>Próximo paso</span>
+          </div>
+
+          <p class="text-[16px] leading-snug text-[#1d1d1f]">
+            <strong class="font-semibold">Escribime y te digo cuánto pagás.</strong><br>
+            WhatsApp +54 9 11 6464-6930.
+          </p>
+
+          <p class="text-[13px] text-[#6e6e73] mt-3 mb-4">
+            Promos válidas hasta el 30/12/2026.
+          </p>
+
+          <a
+            href="https://wa.me/5491164646930?text=Hola%20Patricio%2C%20tengo%20recibo%20de%20sueldo%20y%20quiero%20saber%20cu%C3%A1nto%20pago%20por%20Premedic."
+            target="_blank"
+            rel="noopener"
+            class="inline-flex items-center justify-center w-full md:w-auto gap-2 bg-white hover:bg-[#f9f9fb] text-[#1d1d1f] font-medium text-[15px] px-5 py-3 rounded-2xl border border-[#d6d6d9] shadow-xs transition-colors"
+          >
+            <span>Consultá por WhatsApp</span>
+            <span class="text-[#6e6e73] text-sm">↗</span>
+          </a>
+        </div>
+      </div>
     </header>
 
-    <!-- Contenido Principal -->
-    <main>
+    <!-- Sección Plan por Aportes -->
+    <section id="plan" class="py-10 md:py-14 border-b border-divider">
+      <div class="max-w-2xl mb-7">
+        <p class="text-sm font-medium text-muted mb-1">Plan por Aportes</p>
+        <h2 class="text-3xl sm:text-[2rem] md:text-[2.35rem] font-medium leading-[1.15] tracking-tight mb-3">
+          Cuota $0: tu aporte de obra social alcanza.
+        </h2>
+        <p class="text-muted text-[15px] md:text-[16px] leading-relaxed">
+          Si tenés recibo de sueldo, accedés a la cobertura sin pagar cuota mensual, sólo con tu aporte de obra social.
+        </p>
+      </div>
 
-        <!-- 
-          SECCIÓN HERO (PORTADA)
-          Fondo oscuro profundo. Texto blanco y Teal brillante.
-        -->
-        <section id="inicio" class="relative pt-16 pb-24 md:pt-24 md:pb-32 hero-gradient border-b border-slate-900">
-            <div class="container mx-auto max-w-6xl px-4">
-                <div class="grid grid-cols-1 items-stretch gap-12 md:grid-cols-2">
-                    <!-- Contenido de Texto -->
-                    <div class="text-center md:text-left flex flex-col justify-center">
-                        <span class="mb-4 inline-block rounded-full bg-teal-900/30 border border-teal-800/50 px-4 py-1 text-sm font-semibold text-teal-300 self-center md:self-start">
-                            Marketing y Coaching de Bienestar
-                        </span>
-                        <h1 class="text-4xl font-bold tracking-tighter text-white md:text-5xl lg:text-6xl">
-                            Alto Rendimiento,
-                            <span class="text-transparent bg-clip-text bg-gradient-to-r from-teal-400 to-teal-200">Sin Ansiedad.</span>
-                        </h1>
-                        <p class="mt-6 text-lg leading-relaxed text-slate-400 md:text-xl">
-                            Somos tu aliado estratégico. Combinamos nuestra experiencia en marketing para potenciar tus metas y nuestra especialidad en coaching para gestionar el estrés. Alcanza el éxito sin sacrificar tu bienestar.
-                        </p>
-                        <div class="mt-10 flex flex-col gap-4 sm:flex-row sm:justify-center md:justify-start">
-                            <a href="#para-ti" class="rounded-full bg-teal-600 px-8 py-3.5 text-base font-semibold text-white shadow-lg shadow-teal-900/50 transition-all hover:bg-teal-500 hover:shadow-teal-500/30 hover:-translate-y-0.5">
-                                Ver Servicios Personales
-                            </a>
-                            <a href="#para-empresas" class="rounded-full bg-slate-800 px-8 py-3.5 text-base font-semibold text-teal-400 shadow-lg ring-1 ring-inset ring-slate-700 transition-all hover:bg-slate-700 hover:text-teal-300">
-                                Ver Servicios para Empresas
-                            </a>
-                        </div>
-                    </div>
-                    
-                    <!-- Imagen -->
-                    <div class="hidden md:block h-full min-h-[400px]">
-                        <!-- Logo oficial de Destressa cargado desde PostImage -->
-                        <img src="https://i.postimg.cc/FF82MF3H/destressa-logo.jpg" 
-                             alt="Logo Destressa" 
-                             class="rounded-2xl shadow-2xl shadow-teal-900/20 ring-1 ring-slate-800 w-full h-full object-cover"
-                             onerror="this.src='https://placehold.co/500x500/0f172a/2dd4bf?text=Error+Carga+Imagen&font=inter'">
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- 
-          SECCIÓN "PARA TI" (SERVICIOS PERSONALES)
-          Fondo Slate-900. Tarjetas en Slate-800 para contraste suave.
-        -->
-        <section id="para-ti" class="bg-slate-900 py-20 md:py-28">
-            <div class="container mx-auto max-w-6xl px-4">
-                <div class="text-center">
-                    <h2 class="text-3xl font-bold tracking-tight text-white sm:text-4xl">
-                        Coaching para <span class="text-teal-400">Individuos</span>
-                    </h2>
-                    <p class="mt-4 text-lg leading-8 text-slate-400">
-                        Servicios diseñados para profesionales y emprendedores que buscan crecer sin "quemarse".
-                    </p>
-                </div>
-                
-                <div class="mt-16 grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
-                    <!-- Servicio 1.1 -->
-                    <div class="group flex flex-col rounded-2xl bg-slate-800 p-8 shadow-xl ring-1 ring-slate-700/50 transition-all hover:bg-slate-750 hover:ring-teal-500/50 hover:shadow-2xl hover:shadow-teal-900/10 hover:-translate-y-1">
-                        <h3 class="text-xl font-semibold text-teal-200 group-hover:text-teal-300">Marca Personal Anti-Estrés</h3>
-                        <p class="mt-3 flex-1 text-slate-400 group-hover:text-slate-300">
-                            Define y comunica tu valor único sin agobio. Creamos una estrategia de marketing personal sostenible que respeta tus tiempos y tu energía.
-                        </p>
-                        <a href="#contacto" class="mt-6 font-semibold text-teal-500 transition-colors hover:text-teal-300">Saber más &rarr;</a>
-                    </div>
-                    
-                    <!-- Servicio 1.2 -->
-                    <div class="group flex flex-col rounded-2xl bg-slate-800 p-8 shadow-xl ring-1 ring-slate-700/50 transition-all hover:bg-slate-750 hover:ring-teal-500/50 hover:shadow-2xl hover:shadow-teal-900/10 hover:-translate-y-1">
-                        <h3 class="text-xl font-semibold text-teal-200 group-hover:text-teal-300">Coaching de Productividad Consciente</h3>
-                        <p class="mt-3 flex-1 text-slate-400 group-hover:text-slate-300">
-                            Supera la procrastinación y la ansiedad. Aprende a gestionar tu energía (no solo tu tiempo) para ser más efectivo y sentirte en control.
-                        </p>
-                        <a href="#contacto" class="mt-6 font-semibold text-teal-500 transition-colors hover:text-teal-300">Saber más &rarr;</a>
-                    </div>
-                    
-                    <!-- Servicio 1.3 -->
-                    <div class="group flex flex-col rounded-2xl bg-slate-800 p-8 shadow-xl ring-1 ring-slate-700/50 transition-all hover:bg-slate-750 hover:ring-teal-500/50 hover:shadow-2xl hover:shadow-teal-900/10 hover:-translate-y-1 md:col-span-2 lg:col-span-1">
-                        <h3 class="text-xl font-semibold text-teal-200 group-hover:text-teal-300">Gestión de Ansiedad para Ejecutivos</h3>
-                        <p class="mt-3 flex-1 text-slate-400 group-hover:text-slate-300">
-                            Sesiones 1-a-1 para líderes. Desarrolla resiliencia, toma de decisiones claras bajo presión y maneja el síndrome del impostor.
-                        </p>
-                        <a href="#contacto" class="mt-6 font-semibold text-teal-500 transition-colors hover:text-teal-300">Saber más &rarr;</a>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- 
-          SECCIÓN "PARA EMPRESAS"
-          Fondo aún más oscuro (Slate-950) para separar visualmente.
-        -->
-        <section id="para-empresas" class="bg-slate-950 py-20 md:py-28 relative overflow-hidden">
-            <!-- Elemento decorativo sutil -->
-            <div class="absolute top-0 right-0 -mr-20 -mt-20 w-96 h-96 bg-teal-900/10 rounded-full blur-3xl"></div>
-
-            <div class="container mx-auto max-w-6xl px-4 relative z-10">
-                <div class="grid grid-cols-1 items-center gap-12 md:grid-cols-2">
-                    <!-- Imagen -->
-                    <div class="h-full">
-                        <img src="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" 
-                             alt="[Imagen de un equipo de trabajo colaborando en una sala de reuniones moderna y oscura]" 
-                             class="rounded-xl shadow-2xl ring-1 ring-slate-800 w-full h-full object-cover min-h-[300px]"
-                             onerror="this.src='https://placehold.co/600x450/0f172a/2dd4bf?text=Equipos+Saludables&font=inter'">
-                    </div>
-
-                    <!-- Contenido -->
-                    <div class="text-left">
-                        <h2 class="text-3xl font-bold tracking-tight text-white sm:text-4xl">
-                            Soluciones para <span class="text-teal-400">Empresas</span>
-                        </h2>
-                        <p class="mt-4 text-lg leading-8 text-slate-400">
-                            Un equipo menos estresado es más creativo, productivo y leal. Invertir en bienestar es la mejor estrategia de marketing interno.
-                        </p>
-                        
-                        <ul class="mt-8 space-y-6">
-                            <li class="flex items-start">
-                                <span class="mr-3 mt-1 flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-full bg-teal-900/30 text-teal-400 font-bold border border-teal-800">&check;</span>
-                                <div>
-                                    <h4 class="font-semibold text-slate-200">Talleres de Bienestar Corporativo</h4>
-                                    <p class="text-slate-400">Programas de gestión del estrés, mindfulness y comunicación asertiva para reducir el *burnout* y mejorar el clima laboral.</p>
-                                </div>
-                            </li>
-                            <li class="flex items-start">
-                                <span class="mr-3 mt-1 flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-full bg-teal-900/30 text-teal-400 font-bold border border-teal-800">&check;</span>
-                                <div>
-                                    <h4 class="font-semibold text-slate-200">Consultoría de Marketing y Bienestar</h4>
-                                    <p class="text-slate-400">Analizamos tus procesos de marketing (internos y externos) para crear campañas que resuenen con tus clientes y no sobrecarguen a tu equipo.</p>
-                                </div>
-                            </li>
-                            <li class="flex items-start">
-                                <span class="mr-3 mt-1 flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-full bg-teal-900/30 text-teal-400 font-bold border border-teal-800">&check;</span>
-                                <div>
-                                    <h4 class="font-semibold text-slate-200">Coaching para Líderes Conscientes</h4>
-                                    <p class="text-slate-400">Formación para gerentes sobre cómo liderar con empatía, gestionar equipos híbridos y prevenir la fatiga por estrés.</p>
-                                </div>
-                            </li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- 
-          NUEVA SECCIÓN: PROPUESTA DE MARKETING DIGITAL
-          Fondo Slate-900
-        -->
-        <section id="marketing" class="bg-slate-900 py-20 md:py-28 border-t border-slate-800">
-            <div class="container mx-auto max-w-6xl px-4">
-                <div class="text-center mb-16">
-                    <span class="inline-block rounded-full bg-teal-900/20 px-3 py-1 text-sm font-medium text-teal-400 border border-teal-800/50 mb-4">
-                        Método C.R.E.C.E.
-                    </span>
-                    <h2 class="text-3xl font-bold tracking-tight text-white sm:text-4xl">
-                        Marketing Digital <span class="text-teal-400">Consciente</span>
-                    </h2>
-                    <p class="mt-4 text-lg leading-8 text-slate-400 max-w-2xl mx-auto">
-                        No hacemos "ruido" digital. Creamos ecosistemas de venta que funcionan mientras tú descansas. Automatización y estrategia para atraer a los clientes correctos.
-                    </p>
-                </div>
-
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-                    <!-- Card 1 -->
-                    <div class="bg-slate-800 rounded-xl p-6 border border-slate-700/50 hover:border-teal-500/30 transition-all hover:shadow-lg hover:shadow-teal-900/20">
-                        <div class="w-12 h-12 bg-slate-900 rounded-lg flex items-center justify-center mb-4 text-2xl">
-                            🧠
-                        </div>
-                        <h3 class="text-lg font-semibold text-white mb-2">Estrategia & Claridad</h3>
-                        <p class="text-sm text-slate-400">
-                            Diagnóstico profundo para eliminar acciones inútiles. Definimos tu nicho y objetivos para enfocar el presupuesto donde realmente importa.
-                        </p>
-                    </div>
-
-                    <!-- Card 2 -->
-                    <div class="bg-slate-800 rounded-xl p-6 border border-slate-700/50 hover:border-teal-500/30 transition-all hover:shadow-lg hover:shadow-teal-900/20">
-                        <div class="w-12 h-12 bg-slate-900 rounded-lg flex items-center justify-center mb-4 text-2xl">
-                            🤖
-                        </div>
-                        <h3 class="text-lg font-semibold text-white mb-2">Automatización (Regulación)</h3>
-                        <p class="text-sm text-slate-400">
-                            Implementamos chatbots y flujos de email que filtran a los curiosos y agendan solo a clientes calificados. Recupera tu tiempo.
-                        </p>
-                    </div>
-
-                    <!-- Card 3 -->
-                    <div class="bg-slate-800 rounded-xl p-6 border border-slate-700/50 hover:border-teal-500/30 transition-all hover:shadow-lg hover:shadow-teal-900/20">
-                        <div class="w-12 h-12 bg-slate-900 rounded-lg flex items-center justify-center mb-4 text-2xl">
-                            🚀
-                        </div>
-                        <h3 class="text-lg font-semibold text-white mb-2">Tráfico & Autoridad</h3>
-                        <p class="text-sm text-slate-400">
-                            Campañas de Google Ads y SEO técnico. Aparece cuando te buscan con intención de compra, no interrumpiendo con spam.
-                        </p>
-                    </div>
-
-                    <!-- Card 4 -->
-                    <div class="bg-slate-800 rounded-xl p-6 border border-slate-700/50 hover:border-teal-500/30 transition-all hover:shadow-lg hover:shadow-teal-900/20">
-                        <div class="w-12 h-12 bg-slate-900 rounded-lg flex items-center justify-center mb-4 text-2xl">
-                            ⚖️
-                        </div>
-                        <h3 class="text-lg font-semibold text-white mb-2">Equilibrio & ROI</h3>
-                        <p class="text-sm text-slate-400">
-                            Reportes claros y transparentes. Medimos el retorno de inversión y la "rentabilidad energética" de cada campaña.
-                        </p>
-                    </div>
-                </div>
-
-                <div class="mt-12 text-center">
-                    <a href="#contacto" class="inline-flex items-center justify-center rounded-full bg-transparent border border-teal-500 px-6 py-3 text-base font-medium text-teal-400 shadow-sm hover:bg-teal-950/30 transition-all">
-                        Solicitar Auditoría Digital Gratuita
-                    </a>
-                </div>
-            </div>
-        </section>
-
-        <!-- 
-          SECCIÓN MISIÓN Y VISIÓN
-          Fondo Slate-900.
-        -->
-        <section id="mision" class="bg-slate-900 py-20 md:py-28">
-            <div class="container mx-auto max-w-6xl px-4">
-                <div class="grid grid-cols-1 gap-16 md:grid-cols-2">
-                    <!-- Misión -->
-                    <div class="text-center md:text-left p-8 bg-slate-800/50 rounded-2xl border border-slate-800">
-                        <h3 class="text-2xl font-semibold text-teal-400">Nuestra Misión</h3>
-                        <p class="mt-4 text-lg leading-relaxed text-slate-300">
-                            "Transformar la relación entre el éxito y el estrés. Proveemos a individuos y empresas las herramientas de coaching y marketing para crecer de forma sostenible, consciente y saludable."
-                        </p>
-                    </div>
-                    <!-- Visión -->
-                    <div class="text-center md:text-left p-8 bg-slate-800/50 rounded-2xl border border-slate-800">
-                        <h3 class="text-2xl font-semibold text-blue-400">Nuestra Visión</h3>
-                        <p class="mt-4 text-lg leading-relaxed text-slate-300">
-                            "Ser la consultora líder en bienestar, demostrando que el alto rendimiento y la paz mental no solo son compatibles, sino esenciales el uno para el otro."
-                        </p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- 
-          SECCIÓN NOSOTROS (Antes Sobre Mí)
-          Usamos un degradado sutil de Slate a un tono muy oscuro de Teal.
-        -->
-        <section id="nosotros" class="relative bg-slate-900 py-20 md:py-28 overflow-hidden">
-             <!-- Fondo decorativo -->
-            <div class="absolute inset-0 bg-gradient-to-br from-slate-900 to-teal-950/30"></div>
-            
-            <div class="container mx-auto max-w-6xl px-4 relative z-10">
-                <div class="grid grid-cols-1 items-center gap-12 md:grid-cols-3">
-                    <!-- Imagen Equipo -->
-                    <div class="mx-auto relative group">
-                        <!-- 
-                          IMAGEN ACTUALIZADA: Usamos una imagen de internet para que funcione YA MISMO.
-                          Cuando tengas tu foto, cambia el enlace de abajo por el tuyo.
-                        -->
-                        <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
-                             alt="Equipo Destressa" 
-                             class="h-64 w-64 rounded-full object-cover shadow-2xl ring-4 ring-slate-800 md:h-72 md:w-72 relative z-10 filter brightness-90 contrast-125">
-                             
-                        <!-- Efecto decorativo detrás de la imagen -->
-                        <div class="absolute inset-0 rounded-full bg-teal-500 blur-2xl opacity-20 group-hover:opacity-40 transition-opacity duration-500 -z-10"></div>
-                    </div>
-                    
-                    <!-- Biografía -->
-                    <div class="md:col-span-2">
-                        <h2 class="text-3xl font-bold tracking-tight text-white sm:text-4xl">
-                            Hola, somos Destressa
-                        </h2>
-                        <p class="mt-6 text-lg leading-relaxed text-slate-400">
-                            Durante años, vimos cómo el mundo del marketing y los negocios glorificaba el *burnout* como un sinónimo de éxito. Vimos a colegas y a nosotros mismos pagar un alto precio por la ansiedad y el estrés.
-                        </p>
-                        <p class="mt-4 text-lg leading-relaxed text-slate-400">
-                            Decidimos que tenía que haber otra forma.
-                        </p>
-                        <p class="mt-4 text-lg leading-relaxed text-slate-400">
-                            Como **equipo de especialistas en Marketing y Coaching**, entendemos la estrategia, los objetivos y la presión por resultados. A su vez, contamos con las herramientas para navegar esa presión con salud mental.
-                        </p>
-                        <p class="mt-4 text-lg font-semibold text-teal-400">
-                            Nuestro trabajo es ser el puente entre tu ambición y tu bienestar.
-                        </p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- 
-          SECCIÓN CONTACTO (CTA FINAL)
-          Fondo Negro/Slate profundo. Inputs oscuros.
-        -->
-        <section id="contacto" class="bg-slate-950 py-20 md:py-28 border-t border-slate-900">
-            <div class="container mx-auto max-w-3xl px-4">
-                <div class="text-center">
-                    <h2 class="text-3xl font-bold tracking-tight text-white sm:text-4xl">
-                        Da el primer paso hacia un <span class="text-teal-400">éxito saludable</span>
-                    </h2>
-                    <p class="mt-4 text-lg leading-8 text-slate-400">
-                        Agenda una sesión de descubrimiento gratuita de 20 minutos. Sin presión, sin compromiso. Solo una conversación para ver cómo podemos trabajar juntos.
-                    </p>
-                </div>
-                
-                <form action="#" method="POST" class="mt-16 bg-slate-900 p-8 rounded-2xl shadow-2xl border border-slate-800">
-                    <div class="grid grid-cols-1 gap-y-6 gap-x-8 sm:grid-cols-2">
-                        <div>
-                            <label for="first-name" class="block text-sm font-semibold leading-6 text-slate-200">Nombre</label>
-                            <div class="mt-2.5">
-                                <input type="text" name="first-name" id="first-name" autocomplete="given-name" class="block w-full rounded-md border-0 bg-slate-800 px-3.5 py-2 text-white shadow-sm ring-1 ring-inset ring-slate-700 placeholder:text-slate-500 focus:ring-2 focus:ring-inset focus:ring-teal-500 sm:text-sm sm:leading-6">
-                            </div>
-                        </div>
-                        <div>
-                            <label for="last-name" class="block text-sm font-semibold leading-6 text-slate-200">Apellido</label>
-                            <div class="mt-2.5">
-                                <input type="text" name="last-name" id="last-name" autocomplete="family-name" class="block w-full rounded-md border-0 bg-slate-800 px-3.5 py-2 text-white shadow-sm ring-1 ring-inset ring-slate-700 placeholder:text-slate-500 focus:ring-2 focus:ring-inset focus:ring-teal-500 sm:text-sm sm:leading-6">
-                            </div>
-                        </div>
-                        <div class="sm:col-span-2">
-                            <label for="email" class="block text-sm font-semibold leading-6 text-slate-200">Email</label>
-                            <div class="mt-2.5">
-                                <input type="email" name="email" id="email" autocomplete="email" class="block w-full rounded-md border-0 bg-slate-800 px-3.5 py-2 text-white shadow-sm ring-1 ring-inset ring-slate-700 placeholder:text-slate-500 focus:ring-2 focus:ring-inset focus:ring-teal-500 sm:text-sm sm:leading-6">
-                            </div>
-                        </div>
-                        <div class="sm:col-span-2">
-                            <label for="interest" class="block text-sm font-semibold leading-6 text-slate-200">Estoy interesado en...</label>
-                            <div class="mt-2.5">
-                                <select id="interest" name="interest" class="block w-full rounded-md border-0 bg-slate-800 px-3.5 py-2 text-white shadow-sm ring-1 ring-inset ring-slate-700 focus:ring-2 focus:ring-inset focus:ring-teal-500 sm:text-sm sm:leading-6">
-                                    <option>Coaching Personal</option>
-                                    <option>Servicios para Empresas</option>
-                                    <option>Marketing Digital</option>
-                                    <option>Tengo otra consulta</option>
-                                </select>
-                            </div>
-                        </div>
-                        <div class="sm:col-span-2">
-                            <label for="message" class="block text-sm font-semibold leading-6 text-slate-200">Mensaje</label>
-                            <div class="mt-2.5">
-                                <textarea name="message" id="message" rows="4" class="block w-full rounded-md border-0 bg-slate-800 px-3.5 py-2 text-white shadow-sm ring-1 ring-inset ring-slate-700 placeholder:text-slate-500 focus:ring-2 focus:ring-inset focus:ring-teal-500 sm:text-sm sm:leading-6"></textarea>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="mt-10">
-                        <button type="submit" class="block w-full rounded-full bg-teal-600 px-8 py-3.5 text-base font-semibold text-white shadow-lg shadow-teal-900/40 transition-all hover:bg-teal-500 hover:shadow-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-500">
-                            Enviar Mensaje
-                        </button>
-                    </div>
-                </form>
-            </div>
-        </section>
-
-    </main>
-
-    <!-- 
-      FOOTER
-      Fondo Slate-950 puro.
-    -->
-    <footer class="bg-black text-slate-400 border-t border-slate-900">
-        <div class="container mx-auto max-w-6xl px-4 py-12">
-            <div class="flex flex-col items-center justify-between md:flex-row">
-                <!-- Logo e Info -->
-                <div class="text-center md:text-left">
-                    <h3 class="text-2xl font-bold text-teal-500">Destressa</h3>
-                    <p class="mt-2 text-sm text-slate-500">Marketing y Coaching Anti-Estrés</p>
-                </div>
-                
-                <!-- Enlaces rápidos -->
-                <div class="mt-8 flex gap-6 md:mt-0">
-                    <a href="#para-ti" class="text-sm transition-colors hover:text-white">Para Ti</a>
-                    <a href="#para-empresas" class="text-sm transition-colors hover:text-white">Para Empresas</a>
-                    <a href="#marketing" class="text-sm transition-colors hover:text-white">Marketing</a>
-                    <a href="#nosotros" class="text-sm transition-colors hover:text-white">Nosotros</a>
-                    <a href="#contacto" class="text-sm transition-colors hover:text-white">Contacto</a>
-                </div>
-            </div>
-            <hr class="my-8 border-slate-800">
-            <p class="text-center text-sm text-slate-600">
-                &copy; 2024 Destressa. Todos los derechos reservados.
-            </p>
+      <!-- Tarjetas Cartilla, Atención y Extras en 3 columnas en PC -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-5">
+        <!-- Cartilla -->
+        <div class="surface-alt rounded-[22px] p-5 md:p-6">
+          <h3 class="text-xl font-medium mb-3">Cartilla</h3>
+          <ul class="divide-y border-divider text-[15px]">
+            <li class="py-2.5">Más de 200 clínicas y sanatorios</li>
+            <li class="py-2.5">Más de 1000 centros médicos y profesionales</li>
+            <li class="py-2.5">Centros médicos propios</li>
+            <li class="pt-2.5">Red odontológica propia</li>
+          </ul>
         </div>
-    </footer>
 
-    <!-- BOTÓN CHILL MODIFICADO -->
-    <div class="fixed bottom-8 right-8 z-50">
-        <button id="chillBtn" onclick="toggleAudio()" class="flex items-center gap-3 bg-teal-600 hover:bg-teal-500 text-white px-6 py-3 rounded-full shadow-lg shadow-teal-500/20 transition-all hover:scale-105 active:scale-95 group border border-teal-400/30">
-            <div class="relative w-5 h-5">
-                <!-- Icono Play (SVG Inline) -->
-                <svg id="playIcon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-5 h-5 absolute top-0 left-0 transition-opacity duration-300">
-                    <path fill-rule="evenodd" d="M4.5 5.653c0-1.426 1.529-2.33 2.779-1.643l11.54 6.348c1.295.712 1.295 2.573 0 3.285L7.28 19.991c-1.25.687-2.779-.217-2.779-1.643V5.653z" clip-rule="evenodd" />
-                </svg>
-                <!-- Icono Pause (SVG Inline, oculto por defecto) -->
-                <svg id="pauseIcon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-5 h-5 absolute top-0 left-0 opacity-0 transition-opacity duration-300">
-                    <path fill-rule="evenodd" d="M6.75 5.25a.75.75 0 01.75-.75H9a.75.75 0 01.75.75v13.5a.75.75 0 01-.75.75H7.5a.75.75 0 01-.75-.75V5.25zm7.5 0A.75.75 0 0115 4.5h1.5a.75.75 0 01.75.75v13.5a.75.75 0 01-.75.75H15a.75.75 0 01-.75-.75V5.25z" clip-rule="evenodd" />
-                </svg>
+        <!-- Atención -->
+        <div class="surface-alt rounded-[22px] p-5 md:p-6">
+          <h3 class="text-xl font-medium mb-3">Atención</h3>
+          <ul class="divide-y border-divider text-[15px]">
+            <li class="py-2.5">Médico por videollamada</li>
+            <li class="pt-2.5">Médico a domicilio sin cargo</li>
+          </ul>
+        </div>
+
+        <!-- Extras -->
+        <div class="surface-alt rounded-[22px] p-5 md:p-6">
+          <h3 class="text-xl font-medium mb-3">Extras</h3>
+          <ul class="divide-y border-divider text-[15px]">
+            <li class="py-2.5">Descuentos en farmacias</li>
+            <li class="pt-2.5">Asistencia al viajero nacional y países limítrofes</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sección Promos de Diciembre -->
+    <section id="promos" class="py-10 md:py-14 border-b border-divider">
+      <div class="flex items-center justify-between mb-1 max-w-2xl">
+        <span class="text-sm font-medium text-muted">Sólo en diciembre</span>
+        <span class="text-xs text-muted">Edición Navideña 🎄</span>
+      </div>
+      <h2 class="text-3xl sm:text-[2rem] md:text-[2.35rem] font-medium leading-[1.15] tracking-tight mb-6 max-w-2xl">
+        Tres promos si te sumás antes del 30/12.
+      </h2>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-5">
+        <!-- Promo 1: 25% OFF -->
+        <article class="surface-card rounded-[24px] p-5 md:p-6 flex flex-col justify-between relative overflow-hidden">
+          <div>
+            <div class="flex items-start justify-between gap-3 mb-3">
+              <span class="inline-block bg-[#169a8e]/15 text-[#169a8e] font-semibold text-xs px-3 py-1 rounded-full">
+                Regalos para todos
+              </span>
+              <div class="w-11 h-11 rounded-2xl bg-[#169a8e] text-white flex flex-col items-center justify-center shrink-0 leading-none">
+                <span class="text-sm font-bold">25%</span>
+                <span class="text-[9px] uppercase">OFF</span>
+              </div>
             </div>
-            <span class="font-bold tracking-wide font-sans">Chill</span>
-        </button>
-        
-        <!-- AUDIO PLAYER -->
-        <!-- IMPORTANTE: Reemplaza './nombre_de_tu_cancion.mp3' con el nombre exacto de tu archivo en GitHub -->
-        <audio id="audioPlayer" loop>
-            <source src="./nombre_de_tu_cancion.mp3" type="audio/mpeg">
-        </audio>
+            <h3 class="text-2xl font-bold text-[#169a8e]">25% OFF para siempre</h3>
+            <p class="text-sm mt-2 leading-relaxed">
+              Descuento permanente en tu cuota mensual para <strong>planes 300 al 500</strong>, tanto directos como desregulados (con aportes).
+            </p>
+          </div>
+          <div class="mt-5 pt-3 border-t border-divider flex items-center justify-between text-xs text-muted">
+            <span>Hasta el 30/12</span>
+            <button type="button" onclick="seleccionarPromo('Quiero aprovechar el 25% OFF para siempre en planes 300 al 500')" class="font-semibold text-[#169a8e] hover:underline cursor-pointer">
+              Consultar promo →
+            </button>
+          </div>
+        </article>
+
+        <!-- Promo 2: Sorteo $300.000 -->
+        <article class="surface-card rounded-[24px] p-5 md:p-6 flex flex-col justify-between relative overflow-hidden">
+          <div>
+            <div class="flex items-start justify-between gap-3 mb-3">
+              <span class="inline-block bg-amber-500/15 text-amber-600 dark:text-amber-400 font-semibold text-xs px-3 py-1 rounded-full">
+                Participá del sorteo
+              </span>
+              <div class="w-11 h-11 rounded-2xl bg-amber-500/15 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0 text-xl">
+                ⭐
+              </div>
+            </div>
+            <h3 class="text-2xl font-bold">Ganá $300.000</h3>
+            <p class="text-sm text-muted mt-2 leading-relaxed">
+              Afiliate durante todo el mes de diciembre y participás automáticamente por un premio de <strong>$300.000</strong>.
+            </p>
+          </div>
+          <div class="mt-5 pt-3 border-t border-divider flex items-center justify-between text-xs text-muted">
+            <span>Afiliaciones de dic.</span>
+            <button type="button" onclick="seleccionarPromo('Quiero afiliarme en diciembre y participar del sorteo de $300.000')" class="font-semibold text-[#169a8e] hover:underline cursor-pointer">
+              Participar ahora →
+            </button>
+          </div>
+        </article>
+
+        <!-- Promo 3: Orden de compra $50.000 -->
+        <article class="surface-card rounded-[24px] p-5 md:p-6 flex flex-col justify-between relative overflow-hidden">
+          <div>
+            <div class="flex items-start justify-between gap-3 mb-3">
+              <span class="inline-block bg-teal-500/15 text-[#169a8e] font-semibold text-xs px-3 py-1 rounded-full">
+                Amigo invisible
+              </span>
+              <div class="w-11 h-11 rounded-2xl bg-teal-500/15 text-[#169a8e] flex items-center justify-center shrink-0 text-xl">
+                🎁
+              </div>
+            </div>
+            <h3 class="text-xl font-bold">Orden de compra de $50.000</h3>
+            <p class="text-sm text-muted mt-2 leading-relaxed">
+              Un regalo navideño para vos o toda tu familia. Afiliándote hoy accedés a una orden de compra de regalo.
+            </p>
+          </div>
+          <div class="mt-5 pt-3 border-t border-divider flex items-center justify-between text-xs text-muted">
+            <span>Planes desregulados</span>
+            <button type="button" onclick="seleccionarPromo('Hola Patricio, me interesa la orden de compra de $50.000 para planes desregulados')" class="font-semibold text-[#169a8e] hover:underline cursor-pointer">
+              Pedir beneficio →
+            </button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Cotizador + Trámite en 2 columnas en PC -->
+    <div class="grid grid-cols-1 md:grid-cols-12 md:gap-8 border-b border-divider">
+      <!-- Cotizador rápido interactivo -->
+      <section id="cotizador" class="py-10 md:py-14 border-b md:border-b-0 border-divider md:col-span-6">
+        <div class="surface-card rounded-[28px] p-6 md:p-7 shadow-sm h-full flex flex-col justify-between">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-[#169a8e]">Cotización sin cargo</span>
+            <h2 class="text-2xl font-semibold mt-1 mb-2">Calculá tu plan con Patricio</h2>
+            <p class="text-sm text-muted mb-5">
+              Completá estos datos rápidos y armamos tu presupuesto con los descuentos de diciembre aplicados.
+            </p>
+          </div>
+
+          <form id="form-cotizar" class="space-y-4">
+            <div>
+              <label for="grupo" class="block text-xs font-semibold uppercase tracking-wide text-muted mb-1.5">¿Para quién es la cobertura?</label>
+              <select id="grupo" class="w-full surface-alt rounded-2xl px-4 py-3 text-sm font-medium border border-divider focus:outline-none focus:border-[#169a8e]">
+                <option value="Individual">Solo para mí (Individual)</option>
+                <option value="Pareja / Matrimonio">Para mí y mi pareja</option>
+                <option value="Grupo familiar con hijos">Grupo familiar (con hijos)</option>
+              </select>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label for="edades" class="block text-xs font-semibold uppercase tracking-wide text-muted mb-1.5">Edades aproximadas</label>
+                <input id="edades" type="text" placeholder="Ej: 32 años" class="w-full surface-alt rounded-2xl px-4 py-3 text-sm border border-divider focus:outline-none focus:border-[#169a8e]">
+              </div>
+              <div>
+                <label for="condicion" class="block text-xs font-semibold uppercase tracking-wide text-muted mb-1.5">Condición laboral</label>
+                <select id="condicion" class="w-full surface-alt rounded-2xl px-4 py-3 text-sm font-medium border border-divider focus:outline-none focus:border-[#169a8e]">
+                  <option value="Relación de dependencia (con aportes)">Relación de dependencia</option>
+                  <option value="Monotributista">Monotributista</option>
+                  <option value="Particular / Directo">Particular (sin aportes)</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label for="zona" class="block text-xs font-semibold uppercase tracking-wide text-muted mb-1.5">Localidad / Zona</label>
+              <input id="zona" type="text" placeholder="Ej: CABA, Zona Norte, Zona Oeste, Zona Sur..." class="w-full surface-alt rounded-2xl px-4 py-3 text-sm border border-divider focus:outline-none focus:border-[#169a8e]">
+            </div>
+
+            <button type="submit" class="w-full bg-[#169a8e] hover:bg-[#0f6e65] text-white font-semibold py-3.5 px-6 rounded-2xl transition-colors flex items-center justify-center gap-2 shadow-md cursor-pointer">
+              <span>Enviar consulta a Patricio por WhatsApp</span>
+              <span>→</span>
+            </button>
+          </form>
+        </div>
+      </section>
+
+      <!-- Sección Trámite -->
+      <section id="tramite" class="py-10 md:py-14 md:col-span-6 flex flex-col justify-center">
+        <h2 class="text-2xl sm:text-[1.75rem] md:text-[2rem] font-semibold leading-tight mb-2">Trámite 100% digital y simple</h2>
+        <p class="text-muted text-[15px] mb-5">
+          Sin moverte de tu casa y con acompañamiento personalizado en cada paso.
+        </p>
+
+        <div class="divide-y border-divider">
+          <div class="py-4 flex items-start gap-4">
+            <span class="text-4xl font-light text-[#169a8e] leading-none">01</span>
+            <div>
+              <h3 class="text-lg font-semibold">Cotizamos y elegís tu plan</h3>
+              <p class="text-sm text-muted mt-1">Revisamos cartilla médica cerca de tu domicilio y aplicamos el 25% OFF de diciembre.</p>
+            </div>
+          </div>
+
+          <div class="py-4 flex items-start gap-4">
+            <span class="text-4xl font-light text-[#169a8e] leading-none">02</span>
+            <div>
+              <h3 class="text-lg font-semibold">Alta online con tu DNI</h3>
+              <p class="text-sm text-muted mt-1">Cargamos la solicitud digitalmente. Si derivás aportes, te guío paso a paso en Mi Argentina / AFIP.</p>
+            </div>
+          </div>
+
+          <div class="py-4 flex items-start gap-4">
+            <span class="text-4xl font-light text-[#169a8e] leading-none">03</span>
+            <div>
+              <h3 class="text-lg font-semibold">¡Listo! Ya sos socio Premedic</h3>
+              <p class="text-sm text-muted mt-1">Accedés a tu credencial digital en la app y ya estás participando del sorteo de $300.000.</p>
+            </div>
+          </div>
+        </div>
+      </section>
     </div>
 
-    <script>
-        const btn = document.getElementById('chillBtn');
-        const audio = document.getElementById('audioPlayer');
-        const playIcon = document.getElementById('playIcon');
-        const pauseIcon = document.getElementById('pauseIcon');
-        let isPlaying = false;
+    <!-- Empresas + Contacto en 2 columnas en PC -->
+    <div class="grid grid-cols-1 md:grid-cols-12 md:gap-8">
+      <!-- Sección Empresas -->
+      <section id="empresas" class="py-10 md:py-14 border-b md:border-b-0 border-divider md:col-span-6">
+        <div class="surface-card rounded-[24px] p-6 md:p-7 h-full flex flex-col justify-between">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-[#169a8e]">Cobertura Corporativa</span>
+            <h2 class="text-2xl font-semibold mt-1 mb-2">Planes para Empresas y PyMEs</h2>
+            <p class="text-sm text-muted leading-relaxed mb-4">
+              Brindale a tu equipo medicina privada de calidad con bonificaciones corporativas exclusivas y gestión centralizada de altas y bajas.
+            </p>
+            <ul class="text-sm space-y-2 mb-6">
+              <li class="flex items-center gap-2"><span class="text-[#169a8e] font-bold">✓</span> Convenios desde 3 cápitas en adelante</li>
+              <li class="flex items-center gap-2"><span class="text-[#169a8e] font-bold">✓</span> Optimización de aportes patronales</li>
+              <li class="flex items-center gap-2"><span class="text-[#169a8e] font-bold">✓</span> Atención directa y dedicada con Patricio</li>
+            </ul>
+          </div>
+          <div>
+            <button type="button" onclick="seleccionarPromo('Hola Patricio, necesito cotizar un plan corporativo de Premedic para mi empresa')" class="inline-flex items-center gap-2 px-5 py-3 rounded-2xl border border-divider hover:border-[#169a8e] font-semibold text-sm transition-colors cursor-pointer">
+              Solicitar propuesta para empresas →
+            </button>
+          </div>
+        </div>
+      </section>
 
-        function toggleAudio() {
-            if (isPlaying) {
-                audio.pause();
-                playIcon.classList.remove('opacity-0');
-                pauseIcon.classList.add('opacity-0');
-                btn.classList.remove('ring-4', 'ring-teal-500/30');
-            } else {
-                audio.play();
-                playIcon.classList.add('opacity-0');
-                pauseIcon.classList.remove('opacity-0');
-                btn.classList.add('ring-4', 'ring-teal-500/30');
-            }
-            isPlaying = !isPlaying;
+      <!-- Sección Contacto -->
+      <section id="contacto" class="py-10 md:py-14 md:col-span-6 flex flex-col justify-between">
+        <div>
+          <h2 class="text-2xl sm:text-[1.75rem] md:text-[2rem] font-semibold leading-tight mb-2">Hablemos hoy</h2>
+          <p class="text-muted text-[15px] mb-5">
+            ¿Tenés dudas sobre cartillas, sanatorios o cómo traspasar tus aportes? Escribime directo.
+          </p>
+
+          <div class="flex flex-wrap gap-2.5 mb-6">
+            <button type="button" onclick="seleccionarPromo('Hola Patricio, quiero consultar por cartilla médica en mi zona')" class="surface-alt hover:bg-[#169a8e] hover:text-white rounded-full px-4 py-2.5 text-sm font-medium transition-colors cursor-pointer">
+              🏥 Consultar cartilla
+            </button>
+            <button type="button" onclick="seleccionarPromo('Hola Patricio, quiero saber cuánto cubren mis aportes')" class="surface-alt hover:bg-[#169a8e] hover:text-white rounded-full px-4 py-2.5 text-sm font-medium transition-colors cursor-pointer">
+              💼 Calcular mis aportes
+            </button>
+            <button type="button" onclick="seleccionarPromo('Hola Patricio, quiero afiliarme con la promo de diciembre')" class="surface-alt hover:bg-[#169a8e] hover:text-white rounded-full px-4 py-2.5 text-sm font-medium transition-colors cursor-pointer">
+              🎄 Promo Diciembre
+            </button>
+          </div>
+        </div>
+
+        <div class="surface-card rounded-[24px] p-5 flex items-center justify-between gap-4">
+          <div>
+            <p class="font-bold text-base">Patricio · Asesor Comercial</p>
+            <p class="text-xs text-muted mt-0.5">Grupo Premedic Medicina Privada</p>
+            <p class="text-xs text-[#169a8e] font-medium mt-1">Atención Lun a Sáb · Respuesta inmediata</p>
+          </div>
+          <a href="https://wa.me/5491164646930?text=Hola%20Patricio%2C%20quisiera%20cotizar%20un%20plan%20de%20Premedic%20con%20las%20promos%20de%20diciembre." target="_blank" rel="noopener" class="bg-[#25D366] hover:bg-[#1ebe5d] text-white font-semibold px-5 py-3 rounded-2xl text-sm shadow-sm transition-colors shrink-0">
+            WhatsApp
+          </a>
+        </div>
+      </section>
+    </div>
+
+    <footer class="mt-4 pt-6 border-t border-divider text-center text-xs text-muted space-y-1">
+      <p>Promociones válidas hasta el 30/12 sujeto a condiciones comerciales de Grupo Premedic.</p>
+      <p><a href="#top" class="underline hover:text-[#169a8e]">Volver arriba ↑</a></p>
+    </footer>
+
+  </main>
+
+  <!-- Toast de confirmación (reemplaza alert()) -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 bg-[#1d1d1f] text-white text-sm px-5 py-3 rounded-full shadow-xl opacity-0 pointer-events-none transition-opacity duration-300 flex items-center gap-2 max-w-[90vw]">
+    <span class="text-emerald-400">✓</span>
+    <span id="toast-msg">Abriendo WhatsApp...</span>
+  </div>
+
+  <script>
+    // Número de WhatsApp del asesor Patricio
+    const WHATSAPP_NUMBER = '5491164646930';
+
+    // Gestión de tema claro / oscuro (Modo claro por defecto)
+    (function () {
+      const root = document.documentElement;
+      const key = 'tema';
+      try {
+        const saved = localStorage.getItem(key);
+        root.dataset.theme = saved || 'light';
+      } catch (e) {
+        root.dataset.theme = 'light';
+      }
+
+      document.getElementById('tema').addEventListener('click', function () {
+        const isDark = root.dataset.theme === 'dark';
+        root.dataset.theme = isDark ? 'light' : 'dark';
+        try {
+          localStorage.setItem(key, root.dataset.theme);
+        } catch (e) {}
+      });
+    })();
+
+    // Mostrar notificación suave en pantalla
+    function showToast(mensaje) {
+      const toast = document.getElementById('toast');
+      const toastMsg = document.getElementById('toast-msg');
+      toastMsg.textContent = mensaje;
+      toast.classList.remove('opacity-0');
+      setTimeout(() => {
+        toast.classList.add('opacity-0');
+      }, 3000);
+    }
+
+    // Abrir WhatsApp con mensaje prearmado
+    function seleccionarPromo(texto) {
+      showToast('Redirigiendo a WhatsApp con Patricio...');
+      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(texto)}`;
+      setTimeout(() => {
+        window.open(url, '_blank', 'noopener');
+      }, 350);
+    }
+
+    // Envío del formulario cotizador
+    document.getElementById('form-cotizar').addEventListener('submit', function (e) {
+      e.preventDefault();
+      const grupo = document.getElementById('grupo').value;
+      const edades = document.getElementById('edades').value.trim() || 'No especificada';
+      const condicion = document.getElementById('condicion').value;
+      const zona = document.getElementById('zona').value.trim() || 'No especificada';
+
+      const mensaje = `Hola Patricio! Quiero cotizar un plan de Premedic con las promos de diciembre:\n• Cobertura: ${grupo}\n• Edades: ${edades}\n• Condición: ${condicion}\n• Zona: ${zona}`;
+      seleccionarPromo(mensaje);
+    });
+
+    // Resaltar sección activa en la barra de navegación
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('.nav-item');
+
+    window.addEventListener('scroll', () => {
+      let current = '';
+      sections.forEach(sec => {
+        const top = sec.offsetTop - 130;
+        if (window.scrollY >= top) {
+          current = sec.getAttribute('id');
         }
-    </script>
+      });
 
+      navLinks.forEach(link => {
+        link.classList.remove('bg-white', 'text-[#111111]');
+        link.classList.add('text-[#b4b4b8]');
+        if (link.getAttribute('href') === `#${current}`) {
+          link.classList.remove('text-[#b4b4b8]');
+          link.classList.add('bg-white', 'text-[#111111]');
+        }
+      });
+    }, { passive: true });
+  </script>
 </body>
 </html>
